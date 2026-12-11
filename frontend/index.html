@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PricePulse — Track prices. Predict what is next.</title>
+<link rel="stylesheet" href="style.css">
+<script src="vendor/chart.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-nav="welcome" aria-label="PricePulse home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5 8.2 11l3.6 3.4L20.5 5"/><path d="M14.8 5h5.7v5.7"/></svg>
+      </span>
+      <span class="brand-name">PricePulse</span>
+    </button>
+    <nav class="mainnav" id="mainNav" aria-label="Primary">
+      <button data-nav="welcome" class="nav-btn active">Welcome</button>
+      <button data-nav="home" class="nav-btn">Home</button>
+      <button data-nav="details" class="nav-btn">Product Details</button>
+      <button data-nav="compare" class="nav-btn">Price Comparison</button>
+      <button data-nav="predict" class="nav-btn">Price Prediction</button>
+      <button data-nav="alerts" class="nav-btn">Price Alerts</button>
+      <button data-nav="about" class="nav-btn">About Data</button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============================ WELCOME ============================ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">PricePulse</h1>
+        <p class="hero-tagline">Track a product's price — and know whether to buy now or wait.</p>
+        <p class="hero-sub">PricePulse follows <strong id="heroProducts">1,954</strong> products across
+          <strong id="heroSnapshots">43</strong> weekly snapshots, compares how their prices move,
+          and forecasts where each price is heading next.</p>
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="1.6"/></svg>
+          <span>ML-powered price forecasts · LightGBM + FastAPI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" aria-label="Platform features">
+      <article class="nav-card" data-nav="home">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+          </span>
+          <h3>Home</h3>
+        </div>
+        <p>Search and track prices across all products.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+      <article class="nav-card" data-nav="details">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          </span>
+          <h3>Product Details</h3>
+        </div>
+        <p>Full price history and statistics for one product.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+      <article class="nav-card" data-nav="compare">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/></svg>
+          </span>
+          <h3>Price Comparison</h3>
+        </div>
+        <p>Compare price trends of several products side by side.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+      <article class="nav-card" data-nav="predict">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5 8.2 11l3.6 3.4L20.5 5"/><path d="M14.8 5h5.7v5.7"/></svg>
+          </span>
+          <h3>Price Prediction</h3>
+        </div>
+        <p>Forecast a product's price 7 or 30 days ahead with machine learning.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+      <article class="nav-card" data-nav="alerts">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/><path d="M18.5 3.5a3.5 3.5 0 0 1 0 4"/></svg>
+          </span>
+          <h3>Price Alerts</h3>
+        </div>
+        <p>Set a target price and see when a product reaches it.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+      <article class="nav-card" data-nav="about">
+        <div class="nav-card-top">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg>
+          </span>
+          <h3>About Data</h3>
+        </div>
+        <p>What the data is, where it comes from, and how fresh it is.</p>
+        <span class="btn btn-primary card-open">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ HOME ============================ -->
+  <section class="screen" id="screen-home">
+    <div class="page-head">
+      <h2>Catalog Overview</h2>
+      <p class="page-sub">Search and track weekly price snapshots across all monitored products.</p>
+    </div>
+
+    <div class="stats-grid" aria-label="Catalog statistics">
+      <article class="stat-card">
+        <header class="stat-top"><span class="stat-label">Products tracked</span>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+        </header>
+        <div class="stat-value" id="statProducts">–</div>
+        <div class="stat-note">across <span id="statBrands">–</span> brands</div>
+      </article>
+      <article class="stat-card">
+        <header class="stat-top"><span class="stat-label">Price records</span>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg>
+        </header>
+        <div class="stat-value" id="statRecords">–</div>
+        <div class="stat-note">weekly snapshots</div>
+      </article>
+      <article class="stat-card">
+        <header class="stat-top"><span class="stat-label">Median price</span>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg>
+        </header>
+        <div class="stat-value" id="statMedian">–</div>
+        <div class="stat-note">across all records</div>
+      </article>
+      <article class="stat-card">
+        <header class="stat-top"><span class="stat-label">Snapshots</span>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>
+        </header>
+        <div class="stat-value" id="statSnapshots">–</div>
+        <div class="stat-note" id="statRange">weeks of history</div>
+      </article>
+    </div>
+
+    <div class="panel">
+      <div class="field-grid">
+        <label class="field">
+          <span class="field-label">Search catalog</span>
+          <span class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="text" id="homeSearch" placeholder="Type part of a product name or brand..." autocomplete="off">
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">Choose a product</span>
+          <select id="homeSelect" class="native-select"></select>
+        </label>
+      </div>
+      <div class="result-list" id="homeResults"></div>
+
+      <div id="homeSummary" class="hidden">
+        <div class="summary-head">
+          <h3 class="product-name" id="homeProductName"></h3>
+          <button class="btn btn-ghost btn-sm" id="homeDetailsLink" type="button">View full details</button>
+        </div>
+        <div class="stats-grid stats-3">
+          <article class="stat-card">
+            <div class="stat-label">Latest price</div>
+            <div class="stat-value" id="hsLast">–</div>
+            <div class="stat-note" id="hsLastNote"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Lowest</div>
+            <div class="stat-value" id="hsMin">–</div>
+            <div class="stat-note" id="hsMinNote"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Change since first snapshot</div>
+            <div class="stat-value" id="hsChange">–</div>
+            <div class="stat-note" id="hsChangeNote"></div>
+          </article>
+        </div>
+        <div class="chart-panel-head">
+          <div>
+            <h3 class="panel-title">Price history</h3>
+            <p class="panel-sub" id="homeChartSub"></p>
+          </div>
+          <span class="unit-pill">USD</span>
+        </div>
+        <div class="chart-wrap"><canvas id="homeChart"></canvas></div>
+      </div>
+      <div class="empty-note" id="homeEmpty">Pick a product above to see its summary and price history.</div>
+    </div>
+
+    <div>
+      <h3 class="section-title">Biggest price movers</h3>
+      <p class="page-sub">Largest price change between each product's first and latest snapshot.</p>
+    </div>
+    <div class="movers-grid" id="moversGrid">
+      <div class="loading">Loading movers...</div>
+    </div>
+  </section>
+
+  <!-- ============================ PRODUCT DETAILS ============================ -->
+  <section class="screen" id="screen-details">
+    <div class="head-with-control">
+      <div class="page-head">
+        <h2>Product Details</h2>
+        <p class="page-sub">Full 43-week price history, summary statistics, and recorded weekly snapshots.</p>
+      </div>
+      <div class="head-control">
+        <div class="picker" id="detailsPicker"></div>
+      </div>
+    </div>
+
+    <div id="detailsBody" class="hidden">
+      <h3 class="product-name" id="detailsName"></h3>
+      <p class="product-meta" id="detailsMeta"></p>
+      <div class="stats-grid stats-5">
+        <article class="stat-card">
+          <div class="stat-label">Latest price</div>
+          <div class="stat-value" id="dLast">–</div>
+          <div class="stat-note" id="dLastNote"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Lowest</div>
+          <div class="stat-value" id="dMin">–</div>
+          <div class="stat-note" id="dMinNote"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Highest</div>
+          <div class="stat-value" id="dMax">–</div>
+          <div class="stat-note" id="dMaxNote"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Average</div>
+          <div class="stat-value" id="dAvg">–</div>
+          <div class="stat-note" id="dAvgNote"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Change since first snapshot</div>
+          <div class="stat-value" id="dChange">–</div>
+          <div class="stat-note">first to latest snapshot</div>
+        </article>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="chart-panel-head">
+          <div>
+            <h3 class="panel-title">Price history</h3>
+            <p class="panel-sub" id="detailsChartSub"></p>
+          </div>
+          <span class="legend-item"><span class="legend-dot dot-white"></span>Observed price</span>
+        </div>
+        <div class="chart-wrap tall"><canvas id="detailsChart"></canvas></div>
+      </div>
+
+      <div class="table-block">
+        <div class="table-head">
+          <h3 class="section-title">All price snapshots</h3>
+          <span class="table-note" id="detailsTableNote"></span>
+        </div>
+        <div class="table-wrap tall">
+          <table class="data-table">
+            <thead><tr><th>Snapshot Date</th><th>Week</th><th class="num">Observed Price</th><th class="num">Weekly Change</th></tr></thead>
+            <tbody id="detailsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="empty-note" id="detailsEmpty">Pick a product above to see its details.</div>
+  </section>
+
+  <!-- ============================ COMPARISON ============================ -->
+  <section class="screen" id="screen-compare">
+    <div class="page-head">
+      <h2>Price Comparison</h2>
+      <p class="page-sub">Select 2 to 4 products to compare their 43-week price trajectories side by side.</p>
+    </div>
+
+    <div class="panel">
+      <div class="compare-top">
+        <span class="field-label" id="compareCount">Selected products (0 of 4)</span>
+      </div>
+      <div class="picker" id="comparePicker"></div>
+      <div class="chips" id="compareChips"></div>
+    </div>
+
+    <div class="panel chart-panel">
+      <div class="chart-panel-head">
+        <div>
+          <h3 class="panel-title">Comparative price trends</h3>
+          <p class="panel-sub">Weekly USD price history across selected products (Dec 2024 – Oct 2025)</p>
+        </div>
+      </div>
+      <div class="chart-wrap tall"><canvas id="compareChart"></canvas></div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="section-title">Side-by-side summary</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th class="num">Latest</th><th class="num">Lowest</th><th class="num">Highest</th><th class="num">Average</th><th class="num">Change</th></tr></thead>
+          <tbody id="compareTable"></tbody>
+        </table>
+      </div>
+      <div class="empty-note" id="compareEmpty">Add at least 2 products to start comparing.</div>
+    </div>
+  </section>
+
+  <!-- ============================ PREDICTION ============================ -->
+  <section class="screen" id="screen-predict">
+    <div class="page-head">
+      <h2>Price Prediction</h2>
+      <p class="page-sub">Forecast a product's price 7 or 30 days ahead using LightGBM regression served via FastAPI.</p>
+    </div>
+
+    <div class="predict-form">
+      <div class="picker predict-picker" id="predictPicker"></div>
+      <div class="field horizon-field">
+        <span class="field-label">Horizon</span>
+        <div class="segmented" id="horizonToggle" role="radiogroup" aria-label="Forecast horizon">
+          <button class="seg-btn active" data-horizon="7">7 days</button>
+          <button class="seg-btn" data-horizon="30">30 days</button>
+        </div>
+      </div>
+      <div class="predict-action">
+        <button class="btn btn-primary btn-with-icon" id="predictBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5 8.2 11l3.6 3.4L20.5 5"/><path d="M14.8 5h5.7v5.7"/></svg>
+          Predict price
+        </button>
+      </div>
+    </div>
+
+    <div class="predict-error hidden" id="predictError"></div>
+
+    <div id="predictResult" class="hidden">
+      <div class="predict-grid">
+        <article class="panel predict-side-panel">
+          <div class="predict-main">
+            <div class="stat-label" id="predLabel">Predicted price</div>
+            <div class="predict-value" id="predValue">–</div>
+            <div class="predict-target" id="predTarget"></div>
+            <span class="verdict-pill" id="predVerdict"></span>
+          </div>
+          <div class="predict-rows">
+            <div class="predict-row"><span>Current latest price</span><strong id="predLast">–</strong></div>
+            <div class="predict-row"><span>Expected delta</span><strong id="predChange">–</strong></div>
+            <div class="predict-row"><span>Forecast horizon</span><strong id="predHorizon">–</strong></div>
+            <div class="predict-row"><span>Model engine</span><strong class="engine">LightGBM · FastAPI</strong></div>
+          </div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="chart-panel-head">
+            <div>
+              <h3 class="panel-title">Historical price and ML forecast</h3>
+              <p class="panel-sub" id="predictChartSub"></p>
+            </div>
+            <div class="legend-group">
+              <span class="legend-item"><span class="legend-dot dot-white"></span>History</span>
+              <span class="legend-item"><span class="legend-dot dot-pink"></span>Forecast</span>
+            </div>
+          </div>
+          <div class="chart-wrap tall"><canvas id="predictChart"></canvas></div>
+        </article>
+      </div>
+    </div>
+    <div class="empty-note" id="predictEmpty">Pick a product, choose a horizon, and press Predict price.</div>
+  </section>
+
+  <!-- ============================ ALERTS ============================ -->
+  <section class="screen" id="screen-alerts">
+    <div class="page-head">
+      <h2>Price Alerts</h2>
+      <p class="page-sub">Set a target price for any tracked product and check whether its latest snapshot meets your threshold.</p>
+    </div>
+
+    <div class="alerts-grid">
+      <article class="panel alert-config">
+        <div class="config-head">
+          <svg class="config-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9"/><path d="M17 8h3"/><circle cx="15" cy="8" r="2.2"/><path d="M4 16h3"/><path d="M11 16h9"/><circle cx="9" cy="16" r="2.2"/></svg>
+          <h3 class="panel-title">Alert threshold</h3>
+        </div>
+        <div class="picker" id="alertsPicker"></div>
+        <label class="field">
+          <span class="field-label">Target price (USD)</span>
+          <input type="number" id="alertTarget" min="0" step="0.5" placeholder="e.g. 25.00">
+        </label>
+        <p class="field-hint" id="alertRange"></p>
+        <button class="btn btn-primary btn-block" id="alertBtn">Check target status</button>
+      </article>
+
+      <article class="panel alert-status-panel">
+        <div id="alertResult" class="hidden"></div>
+        <div class="empty-note" id="alertsEmpty">Pick a product and a target price to check its status.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section class="screen" id="screen-about">
+    <div class="page-head">
+      <h2>About Data</h2>
+      <p class="page-sub">What the PricePulse dataset contains, where it originates, and how fresh the weekly snapshots are.</p>
+    </div>
+
+    <div class="about-grid" aria-label="Dataset documentation">
+      <article class="about-card">
+        <header class="about-card-head">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg>
+          </span>
+          <h3>Dataset Coverage &amp; Scope</h3>
+        </header>
+        <p>The PricePulse catalog tracks <strong data-fill="products">1,954</strong> Amazon bird-food products,
+           totaling <strong data-fill="records">64,679</strong> individual price observations from
+           <strong data-fill="sellers">224</strong> sellers. Snapshots are indexed weekly across
+           <strong data-fill="snapshots">43</strong> weeks spanning Dec 2024 through Oct 2025, with a
+           catalog-wide median price of <strong>$34.89</strong>.</p>
+      </article>
+      <article class="about-card">
+        <header class="about-card-head">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18H7Z"/><path d="M12 12v8"/><path d="m9.5 17.5 2.5-2.5 2.5 2.5"/></svg>
+          </span>
+          <h3>Data Sources &amp; Freshness</h3>
+        </header>
+        <p>Product metadata and pricing come from Amazon bird-food listings captured in weekly snapshots —
+           not consecutive days — so a "7-day" forecast effectively means the next snapshot, and a "30-day"
+           forecast lands on the closest weekly snapshot (about 28 days). The most recent snapshot in the
+           active release is dated <strong data-fill="datemax">2025-10-31</strong>, and
+           <strong data-fill="outliers">348</strong> rows flagged <code>is_outlier = 1</code> are excluded
+           from training and charts but kept in the raw data.</p>
+      </article>
+      <article class="about-card">
+        <header class="about-card-head">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="1.6"/></svg>
+          </span>
+          <h3>Forecasting Pipeline</h3>
+        </header>
+        <p>Price predictions are generated by gradient-boosted decision tree models (<strong>LightGBM</strong>,
+           one direct model per horizon) served through a low-latency <strong>FastAPI</strong> backend.
+           Features are built from each product's own past only — lag prices, rolling means, and price
+           change — with a strict time-based split so no future data leaks into training. The product table
+           carries <code>brand_name</code> only, so brand stands in for category.</p>
+      </article>
+      <article class="about-card">
+        <header class="about-card-head">
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          </span>
+          <h3>Simulation &amp; Methodology Note</h3>
+        </header>
+        <p>Most historical price records in this dataset — about <strong><span data-fill="synthetic">94</span>%</strong>
+           (<code>is_synthetic = 1</code>) — are synthetically simulated for the PricePulse project to model
+           realistic retail price movement across 43 weeks. Forecasts and alert thresholds are intended for
+           analytical demonstration and should not be treated as live merchant quotes.</p>
+      </article>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">Coverage at a glance</h3>
+      <div class="table-wrap flat">
+        <table class="data-table">
+          <thead><tr><th>Table</th><th>What it holds</th><th class="num">Rows</th></tr></thead>
+          <tbody>
+            <tr><td>fact_price</td><td>One price record per product, seller and snapshot</td><td class="num" data-fill="records">64,679</td></tr>
+            <tr><td>dim_product</td><td>Product name, brand and Amazon link</td><td class="num" data-fill="products">1,954</td></tr>
+            <tr><td>dim_date</td><td>The weekly snapshot calendar</td><td class="num" data-fill="snapshots">43</td></tr>
+            <tr><td>dim_seller</td><td>Sellers seen in the snapshots</td><td class="num" data-fill="sellers">224</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>PricePulse — a Data Engineering course graduation project. ML forecasting with LightGBM, served by FastAPI.</span>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
