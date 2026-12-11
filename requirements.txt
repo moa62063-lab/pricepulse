@@ -2,8 +2,6 @@ pandas
 numpy
 scikit-learn
 lightgbm
-xgboost
-matplotlib
 fastapi
 uvicorn
 joblib
